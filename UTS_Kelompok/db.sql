@@ -1,0 +1,20 @@
+CREATE DATABASE IF NOT EXISTS giri_mekar CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE giri_mekar;
+
+CREATE TABLE IF NOT EXISTS petani (
+  id_petani VARCHAR(30) PRIMARY KEY,
+  nama VARCHAR(120) NOT NULL,
+  alamat TEXT NULL,
+  luas_lahan DECIMAL(10,2) NOT NULL DEFAULT 0,
+  dibuat_pada TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS panen (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  id_petani VARCHAR(30) NOT NULL,
+  tanggal DATE NOT NULL,
+  jumlah_kg DECIMAL(10,2) NOT NULL,
+  dibuat_pada TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_panen_petani FOREIGN KEY (id_petani) REFERENCES petani(id_petani) ON UPDATE CASCADE ON DELETE CASCADE,
+  INDEX idx_panen_tanggal (tanggal)
+);
